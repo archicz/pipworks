@@ -1,0 +1,76 @@
+@import "/UI/Theme.scss";
+
+@mixin component-theme
+{
+	.pipworks-display
+	{
+		color: $ui-text;
+
+		.pipworks-options
+		{
+			flex-direction: row;
+			flex-wrap: wrap;
+			width: 100%;
+			gap: 4px;
+		}
+
+		.pipworks-option
+		{
+			justify-content: center;
+			align-items: center;
+			min-width: 40px;
+			height: 30px;
+			padding: 0px 8px;
+			flex-shrink: 0;
+			border: 1px solid $ui-field-border;
+			border-radius: $ui-menu-radius;
+			cursor: pointer;
+			pointer-events: all;
+
+			&:hover
+			{
+				background-color: $ui-hover-fill;
+				sound-in: ui.hover;
+			}
+
+			&:active
+			{
+				sound-in: ui.select;
+			}
+
+			&.selected
+			{
+				@include ui-selected( $ui-catalog-selected-bg );
+				border-color: $color-accent;
+			}
+		}
+
+		.pipworks-swatch
+		{
+			width: 30px;
+			height: 30px;
+			flex-shrink: 0;
+			border: 2px solid $ui-field-border;
+			border-radius: $ui-menu-radius;
+			cursor: pointer;
+			pointer-events: all;
+
+			&:hover
+			{
+				sound-in: ui.hover;
+			}
+
+			&:active
+			{
+				sound-in: ui.select;
+			}
+
+			&.selected
+			{
+				border-color: $color-accent;
+			}
+		}
+	}
+}
+
+@import "/UI/Theme/Apply.scss";

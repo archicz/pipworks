@@ -1,0 +1,155 @@
+@import "/UI/Theme.scss";
+
+@mixin component-theme
+{
+	.pipworks-gates
+	{
+		color: $ui-text;
+
+		.pipworks-gate-picker
+		{
+			flex-direction: column;
+			flex-grow: 1;
+			width: 100%;
+			gap: 6px;
+		}
+
+		.pipworks-search
+		{
+			@include ui-text-entry;
+			width: 100%;
+			min-height: 34px;
+			flex-shrink: 0;
+		}
+
+		.pipworks-list
+		{
+			@include ui-scroll-column;
+			width: 100%;
+			height: 360px;
+			flex-shrink: 0;
+			gap: 6px;
+			padding: 4px;
+			border: 1px solid $ui-field-border;
+			border-radius: $ui-menu-radius;
+			pointer-events: all;
+		}
+
+		.pipworks-empty
+		{
+			padding: 12px;
+			color: $ui-text-muted;
+			white-space: normal;
+		}
+
+		.pipworks-category
+		{
+			flex-direction: column;
+			flex-shrink: 0;
+			width: 100%;
+		}
+
+		.pipworks-category-header
+		{
+			flex-direction: row;
+			align-items: center;
+			gap: 6px;
+			min-height: 28px;
+			padding: 0px 6px;
+			flex-shrink: 0;
+			border-bottom: 1px solid $ui-separator;
+			cursor: pointer;
+			pointer-events: all;
+
+			&:hover
+			{
+				background-color: $ui-hover-fill;
+			}
+
+			.pipworks-chevron
+			{
+				font-size: 16px;
+				color: $ui-text-muted;
+			}
+
+			.pipworks-category-name
+			{
+				@include ui-heading-text;
+				flex-grow: 1;
+			}
+
+			.pipworks-count
+			{
+				padding: 1px 7px;
+				border-radius: 8px;
+				background-color: $ui-hover-fill;
+				color: $ui-text-muted;
+				font-size: 11px;
+			}
+		}
+
+		.pipworks-category-body
+		{
+			flex-direction: column;
+			flex-shrink: 0;
+			gap: 2px;
+			padding: 4px 0px 2px 0px;
+		}
+
+		.pipworks-row
+		{
+			flex-direction: row;
+			align-items: center;
+			gap: 8px;
+			min-height: 32px;
+			padding: 0px 8px;
+			flex-shrink: 0;
+			border: 1px solid transparent;
+			border-radius: $ui-menu-radius;
+			cursor: pointer;
+			pointer-events: all;
+
+			&:hover
+			{
+				background-color: $ui-hover-fill;
+				sound-in: ui.hover;
+			}
+
+			&:active
+			{
+				sound-in: ui.select;
+			}
+
+			.pipworks-icon
+			{
+				font-size: 18px;
+				color: $ui-text-muted;
+			}
+
+			.pipworks-title
+			{
+				flex-grow: 1;
+			}
+
+			.pipworks-check
+			{
+				font-size: 16px;
+				opacity: 0;
+			}
+
+			&.selected
+			{
+				@include ui-selected( $ui-catalog-selected-bg );
+				border-color: $color-accent;
+
+				.pipworks-icon, .pipworks-check
+				{
+					color: $ui-selected-text;
+					opacity: 1;
+				}
+			}
+		}
+	}
+}
+
+@import "/UI/Theme/Apply.scss";
