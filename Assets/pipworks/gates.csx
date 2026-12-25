@@ -134,12 +134,6 @@ public sealed class PipworksGateRegistry
 
 	public static void AddPrefab( string prefabName, string path, string title )
 	{
-		if ( !GameObject.GetPrefab( path ).IsValid() )
-		{
-			Log.Warning( $"Prefab '{prefabName}' wasn't added: there's no prefab at '{path}'." );
-			return;
-		}
-
 		var info = new GatePrefabInfo();
 		info.Name = prefabName;
 		info.Path = path;

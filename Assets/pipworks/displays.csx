@@ -12,12 +12,6 @@ public sealed class PipworksDisplayRegistry
 
 	public static void Add( string prefabName, string path, string title )
 	{
-		if ( !GameObject.GetPrefab( path ).IsValid() )
-		{
-			Log.Warning( $"Display prefab '{prefabName}' wasn't added: there's no prefab at '{path}'." );
-			return;
-		}
-
 		var info = new DisplayPrefabInfo();
 		info.Name = prefabName;
 		info.Path = path;
